@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעקב מטרות שחקנים</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="app-container">
+        <header class="main-header">
+            <div class="flex flex-col">
+                <div class="logo"><span id="app-icon">🏀</span> מעקב מטרות</div>
+                <div id="app-subtitle" class="text-sm text-muted font-normal"></div>
+            </div>
+            <div class="user-controls">
+                <button id="logout-btn" class="btn btn-sm hidden" onclick="window.App.auth.logout()">התנתק</button>
+            </div>
+        </header>
+
+        <nav id="main-nav" class="hidden">
+            <!-- Navigation items populated by JS based on role -->
+        </nav>
+
+        <main id="main-content">
+            <!-- Views rendered here -->
+            <div id="loading" class="text-center p-10">
+                <div class="text-xl font-bold mb-2">טוען נתונים...</div>
+                <div class="text-gray-500">מתחבר לשרת</div>
+            </div>
+        </main>
+
+        <nav id="bottom-nav" class="hidden">
+            <!-- Populated by Router -->
+        </nav>
+    </div>
+
+    <script>
+        // Initialize Global Namespace
+        window.App = {
+            views: {},
+            utils: {}
+        };
+    </script>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- Load scripts in dependency order -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils/charts.js"></script>
+
+    <!-- Views -->
+    <script src="js/views/login.js"></script>
+    <script src="js/views/admin-dashboard.js"></script>
+    <script src="js/views/player-dashboard.js"></script>
+    <script src="js/views/staff-dashboard.js"></script>
+
+    <!-- Core -->
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
